@@ -1,0 +1,4 @@
+plan_id,plan_name,monthly_price,currency,max_concurrent_streams,video_quality,has_ads
+PL000001,Starter,6.99,USD,1,720p,true
+PL000002,Standard,12.99,USD,2,1080p,false
+PL000003,Premium,19.99,USD,4,4K,false

@@ -1,0 +1,165 @@
+version: 2
+
+
+models:
+  - name: stg_users
+    description: One row per user account.
+    columns:
+      - name: user_id
+        description: Primary key of the user.
+        tests:
+          - unique
+          - not_null
+      - name: email
+        description: User email address.
+        tests:
+          - not_null
+      - name: country_code
+        description: ISO country code of the user.
+        tests:
+          - not_null  
+
+  - name: stg_subscription_plans
+    description: Subscription plans offered (price, quality, ads).
+    columns:
+      - name: plan_id
+        description: Primary key of the plan.
+        tests:
+          - unique
+          - not_null
+      - name: plan_name
+        tests:
+          - not_null
+
+  - name: stg_subscriptions
+    description: One row per user subscription.
+    columns:
+      - name: subscription_id
+        description: Primary key of the subscription.
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: User who owns the subscription.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_users')
+              field: user_id
+      - name: plan_id
+        description: Plan the subscription is on.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_subscription_plans')
+              field: plan_id
+      
+
+  - name: stg_movies
+    description: Movie catalog.
+    columns:
+      - name: movie_id
+        description: Primary key of the movie.
+        tests:
+          - unique
+          - not_null
+      - name: movie_title
+        tests:
+          - not_null
+
+  - name: stg_people
+    description: credited people.
+    columns:
+      - name: person_id
+        description: Primary key of the person.
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_genres
+    description: Genre lookup.
+    columns:
+      - name: genre_id
+        description: Primary key of the genre.
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_movie_genres
+    description: Link table between movies and genres.
+    columns:
+      - name: movie_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_movies')
+              field: movie_id
+      - name: genre_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_genres')
+              field: genre_id
+
+  - name: stg_movie_credits
+    description: Link table between movies and people (cast and crew).
+    columns:
+      - name: movie_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_movies')
+              field: movie_id
+      - name: person_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_people')
+              field: person_id
+
+  - name: stg_movie_ratings
+    description: User ratings and reviews of movies.
+    columns:
+      - name: rating_id
+        description: Primary key of the rating.
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_users')
+              field: user_id
+      - name: movie_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_movies')
+              field: movie_id
+
+  - name: stg_viewing_sessions
+    description: One row per movie viewing session.
+    columns:
+      - name: session_id
+        description: Primary key of the session.
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_users')
+              field: user_id
+      - name: subscription_id
+        tests:
+          - relationships:
+              to: ref('stg_subscriptions')
+              field: subscription_id
+      - name: movie_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_movies')
+              field: movie_id

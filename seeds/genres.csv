@@ -1,0 +1,13 @@
+genre_id,genre_name
+G000001,Action
+G000002,Adventure
+G000003,Comedy
+G000004,Drama
+G000005,Thriller
+G000006,Science Fiction
+G000007,Romance
+G000008,Horror
+G000009,Documentary
+G000010,Animation
+G000011,Crime
+G000012,Family
