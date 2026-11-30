@@ -1,36 +1,59 @@
 # dbt Knowledge Graph
 
-A proof of concept exploring how metadata from dbt projects can be represented as knowledge graphs to support data lineage, impact analysis, and metadata discovery.
+Load dbt project metadata into Neo4j and explore model- and column-level lineage with Cypher.
 
-## Project Objectives
+![Graph screenshot](docs/images/graph.png)
 
-- Extract model, source, test, and dependency metadata from dbt artifacts.
-- Explore model-level and column-level data lineage.
-- Identify downstream dependencies for impact analysis.
-- Compare property graph and RDF approaches to representing data metadata.
+## What it does
 
-## Proofs of Concept
+- Parses dbt artifacts (`manifest.json`, `catalog.json`) into a Neo4j property graph
+- Models sources, models, columns, and tests as nodes, with lineage as relationships
+- Supports impact analysis: "what breaks downstream if I change this model?"
 
-### dbt to Neo4j Property Graph 
+## Features
 
-Explore representing dbt models, columns, tests, and lineage as nodes and relationships in Neo4j, queried using Cypher.
+-  Model-level lineage
+-  Source, test, and column metadata
+-  Column-level lineage
 
-## Technology Stack
+## Graph schema
 
-- Python
-- dbt Core
-- PostgreSQL
-- Neo4j and Cypher
-- RDF and SPARQL
+| Node label | Key properties |
+|---|---|
+| `Source` | `unique_id`, `name`, `schema` |
+| `Model` | `unique_id`, `name`, `materialization` |
+| `Column` | `name`, `data_type` |
+| `Test` | `name`, `status` |
 
-## Project Status
+| Relationship | Meaning |
+|---|---|
+| `(Model)-[:DEPENDS_ON]->(Model/Source)` | Model lineage |
+| `(Model)-[:HAS_COLUMN]->(Column)` | Model columns |
+| `(Test)-[:TESTS]->(Model/Column)` | Test coverage |
 
-This project is under development. Features and implementation details will be updated as the proofs of concept progress.
+## Quickstart
 
-## Getting Started
+```bash
+git clone https://github.com/Anuratha/dbt-knowledge-graph
+cd dbt-knowledge-graph
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env        # set NEO4J_URI, NEO4J_USER, NEO4J_PASSWORD
+docker compose up -d        # starts Neo4j (if you add this)
+python <your_loader_script>.py --manifest <path/to/manifest.json>
+```
 
-Setup instructions will be added as the implementation and dependency versions are verified.
+Open http://localhost:7474 and run the queries below.
+
+## Tech stack
+
+Python, dbt Core, PostgreSQL, Neo4j (Cypher)
+
+## Roadmap
+
+- RDF representation and SPARQL queries, and a comparison with the property graph
+- Incremental updates when the manifest changes
 
 ## License
 
-See the LICENSE file.
+MIT, see [LICENSE](LICENSE).
