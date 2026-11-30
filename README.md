@@ -2,7 +2,8 @@
 
 Load dbt project metadata into Neo4j and explore model- and column-level lineage with Cypher.
 
-![Graph screenshot](docs/images/graph.png)
+![<img width="385" height="248" alt="image" src="https://github.com/user-attachments/assets/6481f968-0d1b-44d8-b74a-13fa4b9e242a" />
+]
 
 ## What it does
 
