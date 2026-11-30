@@ -6,7 +6,7 @@ Load dbt project metadata into Neo4j and explore model- and column-level lineage
 
 ## What it does
 
-- Parses dbt artifacts (`manifest.json`, `catalog.json`) into a Neo4j property graph
+- Parses dbt artifacts (manifest.json, catalog.json) into a Neo4j property graph
 - Models sources, models, columns, and tests as nodes, with lineage as relationships
 - Supports impact analysis: "what breaks downstream if I change this model?"
 
@@ -40,10 +40,8 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env        # set NEO4J_URI, NEO4J_USER, NEO4J_PASSWORD
 docker compose up -d        # starts Neo4j (if you add this)
-python <your_loader_script>.py --manifest <path/to/manifest.json>
+python build_full_lineage_with_joins.py --manifest <path/to/manifest.json>
 ```
-
-Open http://localhost:7474 and run the queries below.
 
 ## Tech stack
 
